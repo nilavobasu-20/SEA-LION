@@ -49,11 +49,11 @@ interface MaterialMeta {
 }
 
 const _tmpColor = new THREE.Color();
-const _wetFreeTint = new THREE.Color('#0ea5e9');
+const _wetFreeTint = new THREE.Color('#F97316');
 const _wetSealedTint = new THREE.Color('#14b8a6');
 const _dryTopsideTint = new THREE.Color('#f59e0b');
-const _hoverEmissive = new THREE.Color('#38bdf8');
-const _selectEmissive = new THREE.Color('#22d3ee');
+const _hoverEmissive = new THREE.Color('#F97316');
+const _selectEmissive = new THREE.Color('#F97316');
 
 function createLabelCanvasTexture(
   lines: string[],
@@ -107,14 +107,14 @@ function createLaptopScreenTexture(): THREE.CanvasTexture {
     ctx.fillRect(0, 0, 512, 320);
 
     // Subtle telemetry header strip
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#3E2723';
     ctx.fillRect(16, 16, 480, 44);
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#F97316';
     ctx.font = '700 20px "JetBrains Mono", monospace';
     ctx.fillText('SEA LION · TOPSIDE BRIDGE', 30, 45);
 
     // Acoustic waveform plot
-    ctx.strokeStyle = '#22d3ee';
+    ctx.strokeStyle = '#F97316';
     ctx.lineWidth = 3;
     ctx.beginPath();
     for (let x = 28; x <= 484; x += 8) {
@@ -629,10 +629,10 @@ export function buildRovThreeScene(opts: {
     createLabelCanvasTexture(['50 mm design spacing', '(verify with calipers)'], {
       width: 560,
       height: 112,
-      bg: '#0b1220',
-      border: '#22d3ee',
+      bg: '#4A3733',
+      border: '#F97316',
       fg: '#e2e8f0',
-      accent: '#67e8f9',
+      accent: '#F97316',
       fontSize: 28,
     }),
   );
@@ -642,7 +642,7 @@ export function buildRovThreeScene(opts: {
       height: 112,
       bg: '#ffffff',
       border: '#0284c7',
-      fg: '#0f172a',
+      fg: '#3E2723',
       accent: '#0369a1',
       fontSize: 28,
     }),

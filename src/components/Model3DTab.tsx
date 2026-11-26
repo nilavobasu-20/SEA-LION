@@ -549,11 +549,11 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
       {/* Honesty & Scope Header Strip */}
       <section
         aria-label="3D Concept Model Scope and Honesty Notice"
-        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] px-4 py-3"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] px-4 py-3"
       >
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-950 dark:text-slate-50">
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-50">
               Sea Lion ROV — Interactive 3D Hardware Model
             </h1>
             <span
@@ -563,7 +563,7 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
               {CONCEPT_MODEL_BADGE}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <p className="text-xs sm:text-sm text-slate-300">
             Free-flooding 1/2-inch PVC frame · {DESIGN_LASER_SPACING_LABEL} · Shallow-water screening (~1 m).
           </p>
         </div>
@@ -571,7 +571,7 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
         <button
           type="button"
           onClick={() => handleSelectCameraPreset('iso')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] px-4 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-800 dark:border-stone-700 bg-slate-900 shadow-sm dark:bg-[#3E2723] px-4 py-2 text-sm font-medium text-slate-50 dark:text-stone-100 hover:bg-stone-200 dark:hover:bg-stone-800 cursor-pointer whitespace-nowrap shrink-0"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
           <span>Reset View</span>
@@ -588,7 +588,7 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
               onSelectPart={(id) => setSelectedPartId((prev) => (prev === id ? null : id))}
             />
           ) : (
-            <div className="overflow-hidden rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0B1220]">
+            <div className="overflow-hidden rounded-xl border border-stone-300 dark:border-stone-800 bg-stone-100 dark:bg-[#4A3733]">
               {/* Dedicated unobstructed Three.js Canvas Mount */}
               <div className="relative h-[360px] sm:h-[440px] lg:h-[480px] w-full">
                 <div
@@ -599,7 +599,7 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
 
                 {/* Top-left subtle solid-backed hover status chip (no backdrop-filter over WebGL!) */}
                 <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2">
-                  <span className="rounded border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#070B12]/95 px-2.5 py-1 font-mono text-xs font-medium text-slate-900 dark:text-slate-100">
+                  <span className="rounded border border-stone-300 dark:border-stone-700 bg-white/95 dark:bg-[#3E2723]/95 px-2.5 py-1 font-mono text-xs font-medium text-stone-800 dark:text-stone-100">
                     {hoveredSpec
                       ? `Inspect: ${hoveredSpec.shortLabel}`
                       : 'Drag to orbit · Scroll/pinch zoom · Tap part'}
@@ -615,10 +615,10 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
               </div>
 
               {/* Compact Bottom Control Dock inside Viewport Frame */}
-              <div className="border-t border-slate-300 dark:border-slate-800 bg-white dark:bg-[#0F1623] p-3 sm:p-4 space-y-3">
+              <div className="border-t border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-3 sm:p-4 space-y-3">
                 {/* Camera Presets & Auto-Rotate Row */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-1">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap shrink-0 pr-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 whitespace-nowrap shrink-0 pr-1">
                     <Camera className="h-3.5 w-3.5" aria-hidden="true" />
                     View:
                   </span>
@@ -632,8 +632,8 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                         aria-pressed={isActive}
                         className={`min-h-[44px] px-3.5 py-2 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                           isActive
-                            ? 'border-sky-700 bg-sky-700 text-white dark:border-cyan-400 dark:bg-cyan-500 dark:text-slate-950'
-                            : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070B12] text-slate-800 dark:text-slate-200 hover:border-sky-600'
+                            ? 'border-stone-600 bg-stone-800 text-white shadow-sm dark:border-stone-400 dark:bg-white dark:text-stone-900'
+                            : 'border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-[#3E2723] text-stone-800 dark:text-stone-200 hover:border-stone-600'
                         }`}
                       >
                         {preset.label}
@@ -653,8 +653,8 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                     }
                     className={`ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors ${
                       autoRotate && !prefersReducedMotion
-                        ? 'border-sky-700 bg-sky-100 text-sky-950 dark:border-cyan-400 dark:bg-cyan-950/60 dark:text-cyan-200'
-                        : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070B12] text-slate-800 dark:text-slate-200 hover:border-sky-600'
+                        ? 'border-stone-600 bg-stone-100 text-stone-900 dark:border-stone-400 dark:bg-stone-800/60 dark:text-stone-200'
+                        : 'border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-[#3E2723] text-stone-800 dark:text-stone-200 hover:border-stone-600'
                     }`}
                   >
                     <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -663,17 +663,17 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                 </div>
 
                 {/* Assembly Modes: Exploded View + Dry/Wet Zone + Thruster Test */}
-                <div className="grid gap-3 sm:grid-cols-12 items-center border-t border-slate-200 dark:border-slate-800 pt-3">
+                <div className="grid gap-3 sm:grid-cols-12 items-center border-t border-stone-200 dark:border-stone-800 pt-3">
                   <div className="sm:col-span-5 space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <label
                         htmlFor="exploded-view-slider"
-                        className="inline-flex items-center gap-1.5 font-semibold text-slate-900 dark:text-slate-100"
+                        className="inline-flex items-center gap-1.5 font-semibold text-slate-300"
                       >
-                        <Layers className="h-3.5 w-3.5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
+                        <Layers className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                         <span>Exploded view</span>
                       </label>
-                      <span className="font-mono tabular-nums font-semibold text-slate-700 dark:text-slate-300">
+                      <span className="font-mono tabular-nums font-semibold text-slate-300">
                         {explodePct}%
                       </span>
                     </div>
@@ -685,7 +685,7 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                       step="5"
                       value={explodePct}
                       onChange={(e) => setExplodePct(Number(e.target.value))}
-                      className="w-full min-h-[32px] accent-sky-700 dark:accent-cyan-400 cursor-pointer"
+                      className="w-full min-h-[32px] bg-slate-800 accent-slate-50 cursor-pointer"
                     />
                   </div>
 
@@ -696,8 +696,8 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                       aria-pressed={dryWetMode}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                         dryWetMode
-                          ? 'border-sky-700 bg-sky-700 text-white dark:border-cyan-400 dark:bg-cyan-500 dark:text-slate-950'
-                          : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070B12] text-slate-800 dark:text-slate-200 hover:border-sky-600'
+                          ? 'border-stone-600 bg-stone-800 text-white shadow-sm dark:border-stone-400 dark:bg-white dark:text-stone-900'
+                          : 'border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-[#3E2723] text-stone-800 dark:text-stone-200 hover:border-stone-600'
                       }`}
                     >
                       <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
@@ -710,8 +710,8 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                       aria-pressed={thrusterTestActive}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                         thrusterTestActive
-                          ? 'border-amber-600 bg-amber-600 text-white dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950'
-                          : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#070B12] text-slate-800 dark:text-slate-200 hover:border-amber-600'
+                          ? 'border-amber-600 bg-amber-600 text-white dark:border-amber-400 dark:bg-amber-400 dark:text-stone-800'
+                          : 'border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-[#3E2723] text-stone-800 dark:text-stone-200 hover:border-amber-600'
                       }`}
                     >
                       <Fan className="h-3.5 w-3.5" aria-hidden="true" />
@@ -726,9 +726,9 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                     role="region"
                     aria-label="Dry versus Wet Zone Legend"
                     data-testid="dry-wet-legend"
-                    className="flex flex-wrap items-center gap-4 border-t border-slate-200 dark:border-slate-800 pt-2.5 text-xs"
+                    className="flex flex-wrap items-center gap-4 border-t border-stone-200 dark:border-stone-800 pt-2.5 text-xs"
                   >
-                    <span className="inline-flex items-center gap-1.5 font-medium text-sky-900 dark:text-cyan-300">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-slate-50">
                       <Droplets className="h-3.5 w-3.5" aria-hidden="true" />
                       Wet · Free-Flooding PVC Frame
                     </span>
@@ -749,9 +749,9 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
           {/* Accessible Keyboard-Focusable Hardware Selector Strip (Touch + Keyboard Parity) */}
           <section
             aria-label="Select 3D Hardware Part via Keyboard or Touch"
-            className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-3.5 space-y-2"
+            className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-3.5 space-y-2"
           >
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <p className="text-xs font-semibold text-slate-300">
               Hardware Parts (tap model above or select below with keyboard Tab + Enter):
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -768,8 +768,8 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
                     onClick={() => setSelectedPartId((prev) => (prev === part.id ? null : part.id))}
                     className={`min-h-[44px] px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                       isSelected
-                        ? 'border-sky-700 bg-sky-700 text-white dark:border-cyan-400 dark:bg-cyan-500 dark:text-slate-950 font-semibold'
-                        : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] text-slate-800 dark:text-slate-200 hover:border-sky-600'
+                        ? 'border-stone-600 bg-stone-800 text-white shadow-sm dark:border-stone-400 dark:bg-white dark:text-stone-900 font-semibold'
+                        : 'border-slate-800 dark:border-stone-700 bg-slate-900 shadow-sm dark:bg-[#3E2723] text-slate-50 dark:text-stone-200 hover:border-stone-600'
                     }`}
                   >
                     {part.shortLabel}
@@ -790,15 +790,15 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
           ) : (
             <section
               aria-label="3D Inspector Ready Prompt"
-              className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-2"
+              className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-2"
             >
-              <div className="flex items-center gap-2 text-sky-800 dark:text-cyan-300">
+              <div className="flex items-center gap-2 text-slate-300">
                 <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <h2 className="text-sm font-bold text-slate-950 dark:text-slate-50">
+                <h2 className="text-sm font-bold text-slate-50">
                   Tap Any Part to Inspect Wiring
                 </h2>
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-sm text-slate-300">
                 Select any 3D component or part button to view its physical wire/USB path, planned ESP32 pin group, and AWS service target.
               </p>
             </section>
@@ -808,10 +808,10 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
           <section
             aria-label="Simulated Thruster Test Telemetry"
             data-testid="thruster-test-readout"
-            className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-3"
+            className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-slate-950 dark:text-slate-50">
+              <h2 className="text-sm font-bold text-slate-50">
                 Thruster Test Output
               </h2>
               <span className="font-mono text-xs font-semibold text-amber-800 dark:text-amber-300">
@@ -819,38 +819,38 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
               </span>
             </div>
 
-            <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+            <p className="text-xs font-medium text-slate-300">
               {pwmTelemetry.maneuverLabel}
             </p>
 
-            <dl className="grid grid-cols-3 gap-2 border-t border-slate-200 dark:border-slate-800 pt-3 text-center">
-              <div className="rounded-lg bg-white dark:bg-[#070B12] p-2 border border-slate-200 dark:border-slate-800">
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+            <dl className="grid grid-cols-3 gap-2 border-t border-stone-200 dark:border-stone-800 pt-3 text-center">
+              <div className="rounded-lg bg-slate-900 shadow-sm dark:bg-[#3E2723] p-2 border border-stone-200 dark:border-stone-800">
+                <dt className="text-[11px] font-medium text-slate-400">
                   Port Horiz
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-950 dark:text-slate-50">
+                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-50">
                   {pwmTelemetry.portHorizontalPct}%
                 </dd>
               </div>
-              <div className="rounded-lg bg-white dark:bg-[#070B12] p-2 border border-slate-200 dark:border-slate-800">
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+              <div className="rounded-lg bg-slate-900 shadow-sm dark:bg-[#3E2723] p-2 border border-stone-200 dark:border-stone-800">
+                <dt className="text-[11px] font-medium text-slate-400">
                   Stbd Horiz
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-950 dark:text-slate-50">
+                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-50">
                   {pwmTelemetry.starboardHorizontalPct}%
                 </dd>
               </div>
-              <div className="rounded-lg bg-white dark:bg-[#070B12] p-2 border border-slate-200 dark:border-slate-800">
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+              <div className="rounded-lg bg-slate-900 shadow-sm dark:bg-[#3E2723] p-2 border border-stone-200 dark:border-stone-800">
+                <dt className="text-[11px] font-medium text-slate-400">
                   Vert Dive
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-950 dark:text-slate-50">
+                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-50">
                   {pwmTelemetry.verticalDivePct}%
                 </dd>
               </div>
             </dl>
 
-            <p className="text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-slate-400">
               ESP32 PWM headers: GPIO16, GPIO17, GPIO18 (planned wiring, to be confirmed).
             </p>
           </section>
@@ -858,9 +858,9 @@ export default function Model3DTab({ darkMode }: Model3DTabProps) {
           {/* Concept Model Engineering Notes */}
           <section
             aria-label="Concept Model Calibration and Honesty Limits"
-            className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-2 text-xs text-slate-700 dark:text-slate-300"
+            className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-2 text-xs text-slate-50 dark:text-stone-300"
           >
-            <h2 className="text-sm font-bold text-slate-950 dark:text-slate-50">
+            <h2 className="text-sm font-bold text-slate-50">
               Build Notes &amp; Limits
             </h2>
             <ul className="list-disc pl-4 space-y-1">

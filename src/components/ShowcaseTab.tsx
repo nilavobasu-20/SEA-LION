@@ -278,20 +278,20 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
       {/* Guided Demo Control & Caption Strip */}
       <section
         aria-label="Guided Demo Controls"
-        className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-4 sm:p-5 space-y-4"
+        className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-4 sm:p-5 space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-slate-50">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-50">
                 Demo Dam Inspection Simulation
               </h1>
-              <span className="font-mono text-xs font-semibold text-amber-800 dark:text-amber-300">
+              <span className="font-mono text-xs font-semibold text-amber-400">
                 · SIMULATED
               </span>
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300">
+            <p className="text-sm text-slate-400">
               Pilot Sea Lion with arrow keys or touch buttons, or hover/tap any sensor, thruster, tether, shore unit, or crack to inspect it.
             </p>
           </div>
@@ -301,7 +301,7 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
               <button
                 type="button"
                 onClick={handleStartGuidedDemo}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{demoState === 'completed' ? 'Replay Guided Demo' : 'Guided Demo (90s)'}</span>
@@ -310,7 +310,7 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
               <button
                 type="button"
                 onClick={handlePauseResume}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-50 shadow-sm hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {demoState === 'playing' ? (
                   <>
@@ -330,7 +330,7 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
               <button
                 type="button"
                 onClick={handleRestartDemo}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] px-4 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 shadow-sm px-4 py-2 text-sm font-medium text-slate-50 hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Restart</span>
@@ -341,28 +341,28 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
 
         {/* Guided Demo Timeline & Projector-Readable Caption */}
         {demoFrame && (
-          <div className="space-y-2.5 border-t border-slate-300 dark:border-slate-800 pt-3">
+          <div className="space-y-2.5 border-t border-slate-800 pt-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span className="font-mono font-semibold text-sky-800 dark:text-cyan-300">
+              <span className="font-mono font-semibold text-slate-400">
                 {demoFrame.phase}
               </span>
               <span
-                className="font-mono tabular-nums font-semibold text-slate-800 dark:text-slate-200"
+                className="font-mono tabular-nums font-semibold text-slate-50"
                 data-testid="guided-demo-timer"
               >
                 {formatTimer(demoFrame.elapsedSec)} / {formatTimer(GUIDED_DEMO_DURATION_SEC)}
               </span>
             </div>
 
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-300 dark:bg-slate-800">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
               <div
-                className="h-full bg-sky-700 dark:bg-cyan-400 motion-reduce:transition-none transition-all duration-150"
+                className="h-full bg-sky-400 motion-reduce:transition-none transition-all duration-150"
                 style={{ width: `${demoFrame.progressPct}%` }}
               />
             </div>
 
             <p
-              className="rounded-lg bg-white dark:bg-[#070B12] border border-slate-300 dark:border-slate-800 px-3.5 py-2.5 text-sm sm:text-base font-medium text-slate-950 dark:text-slate-100"
+              className="rounded-lg bg-slate-900 shadow-sm dark:bg-[#3E2723] border border-slate-800 dark:border-stone-800 px-3.5 py-2.5 text-sm sm:text-base font-medium text-slate-50 dark:text-stone-100"
               data-testid="guided-demo-caption"
             >
               {demoFrame.caption}
@@ -391,8 +391,8 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
           />
 
           {/* Subtle interactive instruction line */}
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 px-1">
-            <Info className="h-4 w-4 text-sky-700 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300 px-1">
+            <Info className="h-4 w-4 text-stone-600 dark:text-stone-400 shrink-0" aria-hidden="true" />
             <span>
               Interactive parts: tap or press Enter on Camera, 50 mm Lasers, Piezo Hydrophone, Pressure Sensor, 3 Thrusters, Tether, Shore Unit, or Cracks C-01–C-04 to pin live SIMULATED telemetry.
             </span>
@@ -414,47 +414,47 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
           {/* Telemetry & Pilot Controls Card */}
           <section
             aria-label="ROV Pilot Controls and Simulated Telemetry"
-            className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-4"
+            className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-slate-950 dark:text-slate-50">
+              <h2 className="text-base font-semibold text-slate-50">
                 ROV Pilot &amp; Depth
               </h2>
               <button
                 type="button"
                 onClick={handleResetRov}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] px-3 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 shadow-sm px-3 py-2 text-xs font-medium text-slate-50 hover:bg-slate-700 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset ROV</span>
               </button>
             </div>
 
-            <dl className="grid grid-cols-3 gap-2 border-y border-slate-300 dark:border-slate-800 py-3">
+            <dl className="grid grid-cols-3 gap-2 border-y border-slate-800 py-3">
               <div>
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                <dt className="text-[11px] font-medium text-slate-400">
                   Depth (SIM)
                 </dt>
                 <dd
-                  className="mt-0.5 font-mono tabular-nums text-lg font-bold text-slate-950 dark:text-cyan-300"
+                  className="mt-0.5 font-mono tabular-nums text-lg font-bold text-slate-50"
                   data-testid="rov-depth-readout"
                 >
                   {rov.depthM.toFixed(2)} m
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                <dt className="text-[11px] font-medium text-slate-400">
                   Standoff (SIM)
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-lg font-bold text-slate-950 dark:text-slate-100">
+                <dd className="mt-0.5 font-mono tabular-nums text-lg font-bold text-slate-50">
                   {standoffM.toFixed(2)} m
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                <dt className="text-[11px] font-medium text-slate-400">
                   Scale (SIM)
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-950 dark:text-slate-100">
+                <dd className="mt-0.5 font-mono tabular-nums text-sm font-bold text-slate-50">
                   {currentScaleMmPerPx.toFixed(3)}
                 </dd>
               </div>
@@ -467,7 +467,7 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
                 aria-label="Pilot ROV Up"
                 {...bindHoldButton(0, -1)}
                 onClick={() => nudgeRov(0, -0.04)}
-                className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] text-slate-900 dark:text-slate-100 hover:border-sky-600 dark:hover:border-cyan-400 active:bg-sky-100 dark:active:bg-cyan-950 transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-800 dark:border-stone-700 bg-slate-900 shadow-sm dark:bg-[#3E2723] text-slate-50 dark:text-stone-100 hover:border-stone-600 dark:hover:border-stone-400 active:bg-stone-100 dark:active:bg-stone-800 transition-colors cursor-pointer"
               >
                 <ArrowUp className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -478,7 +478,7 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
                   aria-label="Pilot ROV Left"
                   {...bindHoldButton(-1, 0)}
                   onClick={() => nudgeRov(-0.05, 0)}
-                  className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] text-slate-900 dark:text-slate-100 hover:border-sky-600 dark:hover:border-cyan-400 active:bg-sky-100 dark:active:bg-cyan-950 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-800 dark:border-stone-700 bg-slate-900 shadow-sm dark:bg-[#3E2723] text-slate-50 dark:text-stone-100 hover:border-stone-600 dark:hover:border-stone-400 active:bg-stone-100 dark:active:bg-stone-800 transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -487,7 +487,7 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
                   aria-label="Pilot ROV Down"
                   {...bindHoldButton(0, 1)}
                   onClick={() => nudgeRov(0, 0.04)}
-                  className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] text-slate-900 dark:text-slate-100 hover:border-sky-600 dark:hover:border-cyan-400 active:bg-sky-100 dark:active:bg-cyan-950 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-800 dark:border-stone-700 bg-slate-900 shadow-sm dark:bg-[#3E2723] text-slate-50 dark:text-stone-100 hover:border-stone-600 dark:hover:border-stone-400 active:bg-stone-100 dark:active:bg-stone-800 transition-colors cursor-pointer"
                 >
                   <ArrowDown className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -496,13 +496,13 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
                   aria-label="Pilot ROV Right"
                   {...bindHoldButton(1, 0)}
                   onClick={() => nudgeRov(0.05, 0)}
-                  className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] text-slate-900 dark:text-slate-100 hover:border-sky-600 dark:hover:border-cyan-400 active:bg-sky-100 dark:active:bg-cyan-950 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center rounded-lg border border-slate-800 dark:border-stone-700 bg-slate-900 shadow-sm dark:bg-[#3E2723] text-slate-50 dark:text-stone-100 hover:border-stone-600 dark:hover:border-stone-400 active:bg-stone-100 dark:active:bg-stone-800 transition-colors cursor-pointer"
                 >
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-slate-400">
                 Use arrow keys or hold buttons to pilot
               </p>
             </div>
@@ -511,31 +511,31 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
           {/* Acoustic Hiss / Leak Sensor Bar */}
           <section
             aria-label="Simulated Acoustic Leak Sensor"
-            className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-3"
+            className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Volume2 className="h-5 w-5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
-                <h2 className="text-base font-semibold text-slate-950 dark:text-slate-50">
+                <Volume2 className="h-5 w-5 text-slate-400" aria-hidden="true" />
+                <h2 className="text-base font-semibold text-slate-50">
                   Acoustic Hiss (SIMULATED)
                 </h2>
               </div>
               <span
-                className="font-mono tabular-nums text-base font-bold text-slate-950 dark:text-slate-50"
+                className="font-mono tabular-nums text-base font-bold text-slate-50"
                 data-testid="acoustic-score-value"
               >
                 {acoustic.score}%
               </span>
             </div>
 
-            <div className="h-3 w-full overflow-hidden rounded-full bg-slate-300 dark:bg-slate-800">
+            <div className="h-3 w-full overflow-hidden rounded-full bg-slate-800">
               <div
                 className={`h-full motion-reduce:transition-none transition-all duration-200 ${
                   acoustic.status === 'Active Leak Detected'
                     ? 'bg-rose-600 dark:bg-rose-500'
                     : acoustic.status === 'Elevated Hiss'
                       ? 'bg-amber-600 dark:bg-amber-400'
-                      : 'bg-sky-700 dark:bg-cyan-400'
+                      : 'bg-sky-400'
                 }`}
                 style={{ width: `${acoustic.score}%` }}
               />
@@ -548,12 +548,12 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
                   <span>Active Leak Detected near {acoustic.nearestLeakId}</span>
                 </span>
               ) : acoustic.status === 'Elevated Hiss' ? (
-                <span className="inline-flex items-center gap-1.5 text-amber-900 dark:text-amber-300">
+                <span className="inline-flex items-center gap-1.5 text-amber-300">
                   <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Elevated Hiss · Approaching Leak</span>
                 </span>
               ) : (
-                <span className="text-slate-700 dark:text-slate-300">Ambient Background Flow</span>
+                <span className="text-slate-400">Ambient Background Flow</span>
               )}
             </div>
           </section>
@@ -575,18 +575,18 @@ export function ShowcaseTab({ thresholds, apiBase, onRealAnalysisComplete }: Sho
         {/* Left Bottom Zone: Engineering Scope & Honesty Limits */}
         <section
           aria-label="Simulation Honesty and Engineering Limits"
-          className="lg:col-span-8 lg:row-start-2 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-2.5"
+          className="lg:col-span-8 lg:row-start-2 rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-2.5"
         >
           <div className="flex items-center gap-2">
             <ShieldAlert
               className="h-5 w-5 text-amber-700 dark:text-amber-400 shrink-0"
               aria-hidden="true"
             />
-            <h2 className="text-base font-semibold text-slate-950 dark:text-slate-50">
+            <h2 className="text-base font-semibold text-slate-50">
               Simulation Scope &amp; Screening Limits
             </h2>
           </div>
-          <ul className="list-disc pl-5 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+          <ul className="list-disc pl-5 space-y-1 text-sm text-slate-400">
             <li>
               All depth, pressure, thruster, acoustic, and crack width readouts in Showcase are{' '}
               <strong>SIMULATED</strong> for a fictional dam and are never saved to History or Compare.

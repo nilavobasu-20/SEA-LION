@@ -72,12 +72,12 @@ export function InspectTab({
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 items-start">
-      <section className="lg:col-span-7 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-6 space-y-5">
+      <section className="lg:col-span-7 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-5">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-950 dark:text-slate-50">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-50">
             Real Crack Inspection Pipeline
           </h1>
-          <p className="text-sm text-slate-700 dark:text-slate-300">
+          <p className="text-sm text-slate-300">
             Submit an underwater image sample to <span className="font-mono">POST /upload-url</span> and poll{' '}
             <span className="font-mono">/inspections/&#123;id&#125;</span> for OpenCV centerline distance-transform width measurement.
           </p>
@@ -86,7 +86,7 @@ export function InspectTab({
         <div className="space-y-2">
           <label
             htmlFor="inspect-sample-select"
-            className="block text-sm font-medium text-slate-900 dark:text-slate-100"
+            className="block text-sm font-medium text-slate-300"
           >
             Select Sample Frame from <span className="font-mono">/samples/</span>
           </label>
@@ -108,13 +108,13 @@ export function InspectTab({
           type="button"
           onClick={() => void handleAnalyzeSample()}
           disabled={submitting}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-sky-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-stone-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-stone-900 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-800 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
         >
           <Play className="h-4 w-4" aria-hidden="true" />
           <span>{submitting ? 'Running Real Analysis...' : 'Run Real API Analysis'}</span>
         </button>
 
-        {progress && <p className="font-mono text-xs text-sky-800 dark:text-cyan-300">{progress}</p>}
+        {progress && <p className="font-mono text-xs text-slate-400">{progress}</p>}
 
         {error && (
           <div
@@ -140,34 +140,34 @@ export function InspectTab({
       </section>
 
       {/* Configurable Severity Thresholds shared with Showcase */}
-      <section className="lg:col-span-5 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-6 space-y-5">
+      <section className="lg:col-span-5 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Sliders className="h-5 w-5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
-            <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-50">
+            <Sliders className="h-5 w-5 text-slate-400" aria-hidden="true" />
+            <h2 className="text-lg font-semibold text-slate-50">
               Configurable Severity Thresholds
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onThresholdsChange(DEFAULT_THRESHOLDS)}
-            className="min-h-[44px] px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 bg-slate-800 shadow-sm text-slate-50 hover:bg-slate-700 cursor-pointer whitespace-nowrap"
           >
             Reset Defaults
           </button>
         </div>
 
-        <p className="text-sm text-slate-700 dark:text-slate-300">
+        <p className="text-sm text-slate-300">
           Shared live across both the real inspection pipeline and the Showcase simulation.
         </p>
 
         <div className="space-y-4">
           <div>
             <div className="flex items-center justify-between text-sm">
-              <label htmlFor="minor-max-input" className="font-medium text-slate-900 dark:text-slate-100">
+              <label htmlFor="minor-max-input" className="font-medium text-slate-300">
                 Minor Max Width (mm)
               </label>
-              <span className="font-mono tabular-nums font-semibold text-slate-950 dark:text-slate-50">
+              <span className="font-mono tabular-nums font-semibold text-slate-50">
                 &le; {thresholds.minorMaxMm.toFixed(2)} mm
               </span>
             </div>
@@ -191,10 +191,10 @@ export function InspectTab({
 
           <div>
             <div className="flex items-center justify-between text-sm">
-              <label htmlFor="moderate-max-input" className="font-medium text-slate-900 dark:text-slate-100">
+              <label htmlFor="moderate-max-input" className="font-medium text-slate-300">
                 Moderate Max Width (mm)
               </label>
-              <span className="font-mono tabular-nums font-semibold text-slate-950 dark:text-slate-50">
+              <span className="font-mono tabular-nums font-semibold text-slate-50">
                 &le; {thresholds.moderateMaxMm.toFixed(2)} mm
               </span>
             </div>
@@ -219,15 +219,15 @@ export function InspectTab({
 
         <div className="flex flex-wrap items-center gap-3 border-t border-slate-300 dark:border-slate-800 pt-4 text-xs">
           <SeverityBadge severity="Minor" size="sm" />
-          <span className="font-mono text-slate-700 dark:text-slate-300">
+          <span className="font-mono text-slate-300">
             &le; {thresholds.minorMaxMm.toFixed(2)} mm
           </span>
           <SeverityBadge severity="Moderate" size="sm" />
-          <span className="font-mono text-slate-700 dark:text-slate-300">
+          <span className="font-mono text-slate-300">
             {thresholds.minorMaxMm.toFixed(2)}–{thresholds.moderateMaxMm.toFixed(2)} mm
           </span>
           <SeverityBadge severity="Critical" size="sm" />
-          <span className="font-mono text-slate-700 dark:text-slate-300">
+          <span className="font-mono text-slate-300">
             &gt; {thresholds.moderateMaxMm.toFixed(2)} mm
           </span>
         </div>
@@ -245,22 +245,22 @@ export function HistoryTab({ records, thresholds }: HistoryTabProps) {
   return (
     <section
       aria-label="Real Inspection History"
-      className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-6 space-y-4"
+      className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-4"
       data-testid="history-panel"
     >
       <div className="flex items-center gap-2.5">
-        <HistoryIcon className="h-5 w-5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-slate-950 dark:text-slate-50">
+        <HistoryIcon className="h-5 w-5 text-slate-400" aria-hidden="true" />
+        <h1 className="text-xl font-bold text-slate-50">
           Inspection History (Verified API Records Only)
         </h1>
       </div>
 
       {records.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-400 dark:border-slate-700 bg-white dark:bg-[#070B12] p-6 space-y-2">
-          <p className="text-base font-semibold text-slate-900 dark:text-slate-100">
+        <div className="rounded-lg border border-dashed border-slate-700 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-2">
+          <p className="text-base font-semibold text-slate-300">
             No real inspection records stored yet.
           </p>
-          <p className="text-sm text-slate-700 dark:text-slate-300">
+          <p className="text-sm text-slate-300">
             Values generated inside the Showcase dam simulation are strictly labeled{' '}
             <span className="font-mono font-semibold">SIMULATED</span> and are never written to History or the database.
           </p>
@@ -269,7 +269,7 @@ export function HistoryTab({ records, thresholds }: HistoryTabProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-300 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+              <tr className="border-b border-slate-300 dark:border-slate-800 text-xs text-slate-400">
                 <th className="py-2 pr-4">ID</th>
                 <th className="py-2 pr-4">Sample</th>
                 <th className="py-2 pr-4">Width</th>
@@ -292,7 +292,7 @@ export function HistoryTab({ records, thresholds }: HistoryTabProps) {
                       '—'
                     )}
                   </td>
-                  <td className="py-3 font-mono text-xs text-slate-600 dark:text-slate-400">{rec.createdAt}</td>
+                  <td className="py-3 font-mono text-xs text-slate-400">{rec.createdAt}</td>
                 </tr>
               ))}
             </tbody>
@@ -311,36 +311,36 @@ export function CompareTab({ records }: CompareTabProps) {
   return (
     <section
       aria-label="Re-Inspection Comparison"
-      className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-6 space-y-4"
+      className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-4"
       data-testid="compare-panel"
     >
       <div className="flex items-center gap-2.5">
-        <GitCompare className="h-5 w-5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-slate-950 dark:text-slate-50">
+        <GitCompare className="h-5 w-5 text-slate-400" aria-hidden="true" />
+        <h1 className="text-xl font-bold text-slate-50">
           Crack Progression Comparison
         </h1>
       </div>
 
       {records.length < 2 ? (
-        <div className="rounded-lg border border-dashed border-slate-400 dark:border-slate-700 bg-white dark:bg-[#070B12] p-6 space-y-2">
-          <p className="text-base font-semibold text-slate-900 dark:text-slate-100">
+        <div className="rounded-lg border border-dashed border-slate-700 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-2">
+          <p className="text-base font-semibold text-slate-300">
             At least two completed real API inspections are required to compare crack growth.
           </p>
-          <p className="text-sm text-slate-700 dark:text-slate-300">
+          <p className="text-sm text-slate-300">
             Showcase simulation data (including Demo Dam C-04) is isolated and never mixed into real Compare metrics.
           </p>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] p-4">
-            <p className="text-xs text-slate-600 dark:text-slate-400">Baseline</p>
-            <p className="font-mono text-lg font-bold text-slate-950 dark:text-slate-50">
+          <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-900 dark:bg-[#3E2723] p-4">
+            <p className="text-xs text-slate-400">Baseline</p>
+            <p className="font-mono text-lg font-bold text-slate-50">
               {records[0].widthMm?.toFixed(2) ?? '—'} mm
             </p>
           </div>
-          <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] p-4">
-            <p className="text-xs text-slate-600 dark:text-slate-400">Latest</p>
-            <p className="font-mono text-lg font-bold text-slate-950 dark:text-slate-50">
+          <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-900 dark:bg-[#3E2723] p-4">
+            <p className="text-xs text-slate-400">Latest</p>
+            <p className="font-mono text-lg font-bold text-slate-50">
               {records[records.length - 1].widthMm?.toFixed(2) ?? '—'} mm
             </p>
           </div>
@@ -386,17 +386,17 @@ export function TelemetryTab({
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-6 space-y-5">
+        <div className="lg:col-span-5 rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-5">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <Activity className="h-5 w-5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
-              <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-50">
+              <Activity className="h-5 w-5 text-slate-400" aria-hidden="true" />
+              <h2 className="text-lg font-semibold text-slate-50">
                 API Health Status
               </h2>
             </div>
 
             {loading ? (
-              <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="font-mono text-xs font-semibold text-slate-300">
                 Checking...
               </span>
             ) : health?.ok ? (
@@ -414,32 +414,32 @@ export function TelemetryTab({
 
           <dl className="grid grid-cols-2 gap-4 border-t border-slate-300 dark:border-slate-800 pt-4 text-sm">
             <div>
-              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">Endpoint</dt>
-              <dd className="mt-1 font-mono text-xs sm:text-sm font-medium text-slate-950 dark:text-slate-100 break-all">
+              <dt className="text-xs font-medium text-slate-400">Endpoint</dt>
+              <dd className="mt-1 font-mono text-xs sm:text-sm font-medium text-slate-50 break-all">
                 {endpointDisplay}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-400">
                 Round-Trip Latency
               </dt>
-              <dd className="mt-1 font-mono tabular-nums text-lg font-bold text-slate-950 dark:text-slate-50">
+              <dd className="mt-1 font-mono tabular-nums text-lg font-bold text-slate-50">
                 {latencyMs !== null ? `${latencyMs} ms` : '—'}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-400">
                 Reported Region
               </dt>
-              <dd className="mt-1 font-mono text-sm text-slate-950 dark:text-slate-100">
+              <dd className="mt-1 font-mono text-sm text-slate-50">
                 {health?.region ?? '—'}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-medium text-slate-600 dark:text-slate-400">
+              <dt className="text-xs font-medium text-slate-400">
                 Payload Mode
               </dt>
-              <dd className="mt-1 font-mono text-sm text-slate-950 dark:text-slate-100">
+              <dd className="mt-1 font-mono text-sm text-slate-50">
                 {health?.mode ?? '—'}
               </dd>
             </div>
@@ -455,7 +455,7 @@ export function TelemetryTab({
           )}
 
           {health && (
-            <pre className="overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-800 bg-white dark:bg-[#070B12] p-3 font-mono text-xs leading-relaxed text-slate-900 dark:text-slate-200">
+            <pre className="overflow-x-auto rounded-lg border border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-3 font-mono text-xs leading-relaxed text-slate-300 dark:text-slate-200">
               {JSON.stringify(health, null, 2)}
             </pre>
           )}
@@ -463,56 +463,56 @@ export function TelemetryTab({
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold text-slate-950 dark:text-slate-50">
+        <h2 className="text-xl font-semibold text-slate-50">
           Stage 1 Cloud Infrastructure Baseline
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-2">
-            <p className="text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400">
+          <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-5 space-y-2">
+            <p className="text-xs font-mono font-semibold text-slate-400">
               01. Static Edge Delivery
             </p>
-            <p className="text-base font-semibold text-slate-950 dark:text-slate-50">
+            <p className="text-base font-semibold text-slate-50">
               Private S3 + CloudFront OAC
             </p>
-            <p className="text-sm text-slate-700 dark:text-slate-300">
+            <p className="text-sm text-slate-300">
               Serves the Vite SPA over HTTPS with zero public S3 bucket ACLs or policies.
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-2">
-            <p className="text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400">
+          <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-5 space-y-2">
+            <p className="text-xs font-mono font-semibold text-slate-400">
               02. Throttled API Gateway
             </p>
-            <p className="text-base font-semibold text-slate-950 dark:text-slate-50">
+            <p className="text-base font-semibold text-slate-50">
               HTTP API + Python 3.12 Lambda
             </p>
-            <p className="text-sm text-slate-700 dark:text-slate-300">
+            <p className="text-sm text-slate-300">
               Stage throttling (10 req/s steady, 20 burst) guarding the /health baseline route.
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-2">
-            <p className="text-xs font-mono font-semibold text-sky-700 dark:text-cyan-400">
+          <div className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-5 space-y-2">
+            <p className="text-xs font-mono font-semibold text-slate-400">
               03. Next Stages Queued
             </p>
-            <p className="text-base font-semibold text-slate-950 dark:text-slate-50">
+            <p className="text-base font-semibold text-slate-50">
               OpenCV, DynamoDB &amp; IoT Core
             </p>
-            <p className="text-sm text-slate-700 dark:text-slate-300">
+            <p className="text-sm text-slate-300">
               Awaiting live Stage 1 confirmation before deploying Stage 2 crack-width analysis.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-6 space-y-3">
+      <section className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-900 dark:bg-[#3E2723] p-6 space-y-3">
         <div className="flex items-center gap-2.5">
           <ShieldAlert className="h-5 w-5 text-amber-700 dark:text-amber-400" aria-hidden="true" />
-          <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-50">
+          <h2 className="text-lg font-semibold text-slate-50">
             Engineering Scope &amp; Screening Limits
           </h2>
         </div>
-        <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+        <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-300">
           <li>
             Optical scale (<span className="font-mono">mm/px = 50 / dot_distance_px</span>) assumes
             the ROV camera is roughly perpendicular to the inspected wall.

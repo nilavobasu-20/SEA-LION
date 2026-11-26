@@ -75,30 +75,30 @@ export function CameraInsetCard({
     return (
       <section
         aria-label="ROV Camera Inset"
-        className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-4"
+        className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-4"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Camera className="h-5 w-5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
-            <h3 className="text-base font-semibold text-slate-950 dark:text-slate-50">
+            <Camera className="h-5 w-5 text-slate-50" aria-hidden="true" />
+            <h3 className="text-base font-semibold text-slate-50">
               Camera Inset · Standby
             </h3>
           </div>
-          <span className="font-mono text-xs text-slate-600 dark:text-slate-400">SIMULATED</span>
+          <span className="font-mono text-xs text-slate-400">SIMULATED</span>
         </div>
 
-        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-400 dark:border-slate-700 bg-white/70 dark:bg-[#070B12] px-4 py-6 text-center space-y-2">
-          <Crosshair className="h-7 w-7 text-slate-500 dark:text-slate-400" aria-hidden="true" />
-          <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-800 bg-slate-900 px-4 py-6 text-center space-y-2">
+          <Crosshair className="h-7 w-7 text-slate-400" aria-hidden="true" />
+          <p className="text-sm font-medium text-slate-50">
             Move near the right wall and align the 50 mm laser dots over a crack.
           </p>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-slate-400">
             Camera inset and live mm/px formula readout appear automatically on lock.
           </p>
         </div>
 
         <div className="space-y-2">
-          <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+          <p className="text-xs font-medium text-slate-300">
             Jump to wall target (or pilot manually):
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -107,10 +107,10 @@ export function CameraInsetCard({
                 key={crack.id}
                 type="button"
                 onClick={() => onSnapToCrack(crack)}
-                className="inline-flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] px-3 py-2 text-xs font-medium text-slate-900 dark:text-slate-100 hover:border-sky-600 dark:hover:border-cyan-400 transition-colors cursor-pointer whitespace-nowrap"
+                className={`inline-flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-800 shadow-sm px-3 py-2 text-xs font-medium text-slate-50 transition-colors cursor-pointer whitespace-nowrap dark:border-slate-600 dark:bg-[#3E2723] dark:text-stone-100 ${crack.id === straddledCrack?.id ? 'border-sky-400' : 'hover:bg-slate-700 hover:border-slate-600 dark:hover:bg-slate-600 dark:hover:border-slate-500'}`}
               >
                 <span className="font-mono font-bold">{crack.id}</span>
-                <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                <span className="font-mono tabular-nums text-slate-400">
                   {crack.depthM.toFixed(2)} m
                 </span>
               </button>
@@ -131,13 +131,13 @@ export function CameraInsetCard({
   return (
     <section
       aria-label="ROV Camera Inset Measurement"
-      className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-5 space-y-4"
+      className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-5 space-y-4"
       data-testid="camera-inset-card"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Camera className="h-5 w-5 text-sky-700 dark:text-cyan-400" aria-hidden="true" />
-          <h3 className="text-base font-semibold text-slate-950 dark:text-slate-50">
+          <Camera className="h-5 w-5 text-stone-600 dark:text-stone-400" aria-hidden="true" />
+          <h3 className="text-base font-semibold text-slate-50">
             Camera Inset · {straddledCrack.id}
           </h3>
         </div>
@@ -145,7 +145,7 @@ export function CameraInsetCard({
       </div>
 
       {/* Zoomed Underwater Camera View SVG */}
-      <div className="relative overflow-hidden rounded-lg border border-slate-400 dark:border-slate-700 bg-[#1B2B34]">
+      <div className="relative overflow-hidden rounded-lg border border-stone-400 dark:border-stone-700 bg-[#1B2B34]">
         <svg
           viewBox="0 0 320 176"
           className="block w-full h-auto"
@@ -154,7 +154,7 @@ export function CameraInsetCard({
         >
           {/* Underwater concrete texture backdrop */}
           <rect x="0" y="0" width="320" height="176" fill="#23373E" />
-          <rect x="0" y="0" width="320" height="176" fill="#0EA5E9" fillOpacity="0.08" />
+          <rect x="0" y="0" width="320" height="176" fill="#F97316" fillOpacity="0.08" />
 
           {/* Subtle concrete aggregate grain */}
           <circle cx="48" cy="34" r="2" fill="#94A3B8" fillOpacity="0.2" />
@@ -188,7 +188,7 @@ export function CameraInsetCard({
           <circle cx="160" cy="146" r="4.5" fill="#4ADE80" stroke="#052E16" strokeWidth="1" />
 
           {/* Callout: 50 mm / pixel separation */}
-          <rect x="172" y="21" width="128" height="22" rx="4" fill="#070B12" fillOpacity="0.82" />
+          <rect x="172" y="21" width="128" height="22" rx="4" fill="#3E2723" fillOpacity="0.82" />
           <text
             x="179"
             y="36"
@@ -201,7 +201,7 @@ export function CameraInsetCard({
           </text>
 
           {/* Width measurement callout near crack */}
-          <rect x="12" y="136" width="136" height="26" rx="4" fill="#070B12" fillOpacity="0.86" />
+          <rect x="12" y="136" width="136" height="26" rx="4" fill="#3E2723" fillOpacity="0.86" />
           <text
             x="19"
             y="153"
@@ -216,23 +216,23 @@ export function CameraInsetCard({
       </div>
 
       {/* Real Formulas Readout */}
-      <dl className="grid grid-cols-2 gap-3 text-xs sm:text-sm border-t border-slate-300 dark:border-slate-800 pt-3">
+      <dl className="grid grid-cols-2 gap-3 text-xs sm:text-sm border-t border-stone-300 dark:border-stone-800 pt-3">
         <div>
-          <dt className="text-xs text-slate-600 dark:text-slate-400">Calibrated Scale</dt>
-          <dd className="mt-0.5 font-mono tabular-nums font-semibold text-slate-950 dark:text-slate-100">
+          <dt className="text-xs text-stone-600 dark:text-stone-400">Calibrated Scale</dt>
+          <dd className="mt-0.5 font-mono tabular-nums font-semibold text-slate-50">
             {measurement.scaleMmPerPx.toFixed(3)} mm/px
           </dd>
-          <dd className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
+          <dd className="font-mono text-[11px] text-stone-600 dark:text-stone-400">
             50 / {measurement.dotDistancePx} px
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs text-slate-600 dark:text-slate-400">Crack Width (SIMULATED)</dt>
-          <dd className="mt-0.5 font-mono tabular-nums text-base font-bold text-slate-950 dark:text-slate-50">
+          <dt className="text-xs text-stone-600 dark:text-stone-400">Crack Width (SIMULATED)</dt>
+          <dd className="mt-0.5 font-mono tabular-nums text-base font-bold text-slate-50">
             {measurement.widthMm.toFixed(2)} mm
           </dd>
-          <dd className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
+          <dd className="font-mono text-[11px] text-stone-600 dark:text-stone-400">
             {measurement.crackWidthPx.toFixed(1)} px &times; scale
           </dd>
         </div>
@@ -260,19 +260,19 @@ export function CameraInsetCard({
 
       {/* Screening recommendation for Critical cracks or Guided Demo Stage 6 */}
       {(showRecommendation || measurement.severity === 'Critical') && (
-        <div className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#070B12] p-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 space-y-1">
-          <p className="font-semibold text-slate-950 dark:text-slate-50">Screening Recommendation</p>
+        <div className="rounded-lg border border-slate-800 dark:border-stone-700 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-3 text-xs sm:text-sm text-slate-50 dark:text-stone-200 space-y-1">
+          <p className="font-semibold text-slate-50">Screening Recommendation</p>
           <p>{straddledCrack.recommendation}</p>
         </div>
       )}
 
       {/* Run Real Analysis Button (calls POST /upload-url -> poll /inspections/{id}) */}
-      <div className="space-y-2 border-t border-slate-300 dark:border-slate-800 pt-3">
+      <div className="space-y-2 border-t border-stone-300 dark:border-stone-800 pt-3">
         <button
           type="button"
           onClick={() => void handleRunRealAnalysis(straddledCrack)}
           disabled={analyzing}
-          className="w-full inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-sky-700 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-stone-800 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-stone-900 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-800 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
         >
           {analyzing ? (
             <>
@@ -286,14 +286,14 @@ export function CameraInsetCard({
             </>
           )}
         </button>
-        <p className="text-[11px] text-slate-600 dark:text-slate-400">
+        <p className="text-[11px] text-stone-600 dark:text-stone-400">
           Sends <span className="font-mono">{straddledCrack.sampleImagePath}</span> via{' '}
           <span className="font-mono">POST /upload-url</span> &rarr; poll{' '}
           <span className="font-mono">/inspections/&#123;id&#125;</span>.
         </p>
 
         {progressText && analyzedCrackId === straddledCrack.id && (
-          <p className="font-mono text-xs text-sky-800 dark:text-cyan-300">{progressText}</p>
+          <p className="font-mono text-xs text-slate-300">{progressText}</p>
         )}
 
         {apiError && analyzedCrackId === straddledCrack.id && (

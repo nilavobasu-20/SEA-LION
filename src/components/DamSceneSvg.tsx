@@ -140,7 +140,7 @@ export function DamSceneSvg({
   const tooltipAnchor = hoveredPartId ? getTooltipAnchor(hoveredPartId) : null;
 
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-[#0B1220]">
+    <div className="relative w-full overflow-hidden rounded-xl border border-stone-300 dark:border-stone-800 bg-stone-50 dark:bg-[#4A3733]">
       <svg
         viewBox="0 0 920 560"
         className="block w-full h-auto select-none"
@@ -153,9 +153,9 @@ export function DamSceneSvg({
       >
         <defs>
           <linearGradient id="waterColGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="#F97316" stopOpacity="0.22" />
             <stop offset="55%" stopColor="#0284C7" stopOpacity="0.34" />
-            <stop offset="100%" stopColor="#0F172A" stopOpacity="0.56" />
+            <stop offset="100%" stopColor="#3E2723" stopOpacity="0.56" />
           </linearGradient>
 
           <linearGradient id="wallConcreteGrad" x1="0" y1="0" x2="1" y2="0">
@@ -165,8 +165,8 @@ export function DamSceneSvg({
           </linearGradient>
 
           <linearGradient id="viewConeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.34" />
-            <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.06" />
+            <stop offset="0%" stopColor="#F97316" stopOpacity="0.34" />
+            <stop offset="100%" stopColor="#F97316" stopOpacity="0.06" />
           </linearGradient>
 
           <linearGradient id="siltGrad" x1="0" y1="0" x2="0" y2="1">
@@ -190,7 +190,7 @@ export function DamSceneSvg({
           y="0"
           width="920"
           height={WATER_SURFACE_Y}
-          className="fill-slate-100 dark:fill-[#0F172A]"
+          className="fill-stone-100 dark:fill-[#3E2723]"
         />
 
         {/* Left Margin Scale Panel */}
@@ -199,7 +199,7 @@ export function DamSceneSvg({
           y={WATER_SURFACE_Y}
           width={WATER_LEFT}
           height="432"
-          className="fill-slate-200/80 dark:fill-[#0B1220]"
+          className="fill-stone-200/80 dark:fill-[#4A3733]"
         />
 
         {/* Reservoir Water Body */}
@@ -221,7 +221,7 @@ export function DamSceneSvg({
               y1={y}
               x2={WALL_FACE_X}
               y2={y}
-              className="stroke-sky-700/15 dark:stroke-cyan-300/10"
+              className="stroke-stone-600/15 dark:stroke-stone-300/10"
               strokeDasharray="4 6"
               strokeWidth="1"
             />
@@ -231,7 +231,7 @@ export function DamSceneSvg({
         {/* Shore Platform on Top-Left */}
         <path
           d={`M 0 ${WATER_SURFACE_Y - 14} L 236 ${WATER_SURFACE_Y - 14} L 214 ${WATER_SURFACE_Y + 4} L 0 ${WATER_SURFACE_Y + 4} Z`}
-          className="fill-slate-300 dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-700"
+          className="fill-stone-300 dark:fill-stone-800 stroke-stone-400 dark:stroke-stone-700"
           strokeWidth="1.5"
         />
         <text
@@ -239,7 +239,7 @@ export function DamSceneSvg({
           y={WATER_SURFACE_Y - 22}
           fontSize="12"
           fontWeight="600"
-          className="fill-slate-800 dark:fill-slate-200"
+          className="fill-stone-800 dark:fill-stone-200"
         >
           Shore Deck
         </text>
@@ -251,7 +251,7 @@ export function DamSceneSvg({
           <path
             d={`M ${WATER_LEFT} ${WATER_SURFACE_Y + 3} Q ${WATER_LEFT + 150} ${WATER_SURFACE_Y - 3}, ${WATER_LEFT + 305} ${WATER_SURFACE_Y + 3} T ${WALL_FACE_X} ${WATER_SURFACE_Y + 3}`}
             fill="none"
-            className="stroke-sky-600 dark:stroke-cyan-400"
+            className="stroke-stone-600 dark:stroke-stone-400"
             strokeWidth="2.5"
           >
             {!prefersReducedMotion && (
@@ -272,7 +272,7 @@ export function DamSceneSvg({
           y1={WATER_SURFACE_Y}
           x2={WALL_FACE_X}
           y2={WATER_SURFACE_Y}
-          className="stroke-sky-700 dark:stroke-cyan-400"
+          className="stroke-stone-600 dark:stroke-stone-400"
           strokeWidth="1.5"
           strokeDasharray="6 4"
         />
@@ -282,7 +282,7 @@ export function DamSceneSvg({
           textAnchor="end"
           fontSize="12.5"
           fontWeight="600"
-          className="fill-sky-900 dark:fill-cyan-300"
+          className="fill-stone-800 dark:fill-stone-300"
         >
           Surface Level (0.00 m datum)
         </text>
@@ -311,7 +311,7 @@ export function DamSceneSvg({
           y1={WATER_SURFACE_Y}
           x2={WATER_LEFT}
           y2={SILT_BED_Y}
-          className="stroke-slate-600 dark:stroke-slate-400"
+          className="stroke-stone-600 dark:stroke-stone-400"
           strokeWidth="2"
         />
         {minorTicks.map((d) => {
@@ -323,7 +323,7 @@ export function DamSceneSvg({
               y1={y}
               x2={WATER_LEFT}
               y2={y}
-              className="stroke-slate-500 dark:stroke-slate-500"
+              className="stroke-stone-500 dark:stroke-stone-500"
               strokeWidth="1.2"
             />
           );
@@ -337,7 +337,7 @@ export function DamSceneSvg({
                 y1={y}
                 x2={WATER_LEFT}
                 y2={y}
-                className="stroke-slate-800 dark:stroke-slate-200"
+                className="stroke-stone-800 dark:stroke-stone-200"
                 strokeWidth="2"
               />
               <text
@@ -347,7 +347,7 @@ export function DamSceneSvg({
                 fontSize="12.5"
                 fontFamily="JetBrains Mono, monospace"
                 fontWeight="600"
-                className="fill-slate-800 dark:fill-slate-200"
+                className="fill-stone-800 dark:fill-stone-200"
               >
                 {d.toFixed(1)} m
               </text>
@@ -359,7 +359,7 @@ export function DamSceneSvg({
         <path
           d={`M ${WALL_FACE_X} 54 L 835 54 L 835 190 L 880 390 L 920 560 L ${WALL_FACE_X} 560 Z`}
           fill="url(#wallConcreteGrad)"
-          className="stroke-slate-500 dark:stroke-slate-600"
+          className="stroke-stone-500 dark:stroke-stone-600"
           strokeWidth="2"
         />
         {[170, 278, 386].map((jy) => (
@@ -369,7 +369,7 @@ export function DamSceneSvg({
             y1={jy}
             x2={jy > 300 ? 870 : 834}
             y2={jy}
-            className="stroke-slate-500/35 dark:stroke-slate-400/20"
+            className="stroke-stone-500/35 dark:stroke-stone-400/20"
             strokeWidth="1"
             strokeDasharray="8 6"
           />
@@ -379,7 +379,7 @@ export function DamSceneSvg({
           y="88"
           fontSize="15"
           fontWeight="700"
-          className="fill-slate-900 dark:fill-slate-100"
+          className="fill-stone-800 dark:fill-stone-100"
         >
           Demo Dam
         </text>
@@ -388,7 +388,7 @@ export function DamSceneSvg({
           y="108"
           fontSize="12"
           fontWeight="500"
-          className="fill-slate-700 dark:fill-slate-300"
+          className="fill-stone-700 dark:fill-stone-300"
         >
           Concrete Wall
         </text>
@@ -428,7 +428,7 @@ export function DamSceneSvg({
                   height="39"
                   rx="6"
                   fill={isStraddled ? 'rgba(34, 211, 238, 0.10)' : 'none'}
-                  stroke="#22D3EE"
+                  stroke="#F97316"
                   strokeWidth={highlighted ? '2.2' : '1.4'}
                   strokeDasharray={highlighted ? '5 3' : undefined}
                 />
@@ -450,7 +450,7 @@ export function DamSceneSvg({
                       key={`wave-${r}`}
                       d={`M ${WALL_FACE_X - r * 0.25} ${cy - r} A ${r} ${r} 0 0 0 ${WALL_FACE_X - r * 0.25} ${cy + r}`}
                       fill="none"
-                      stroke="#38BDF8"
+                      stroke="#F97316"
                       strokeWidth="1.6"
                       strokeOpacity={0.7 - idx * 0.18}
                       strokeDasharray="4 3"
@@ -474,7 +474,7 @@ export function DamSceneSvg({
                 width="144"
                 height="34"
                 rx="4"
-                className="fill-white/90 dark:fill-slate-950/85"
+                className="fill-white/90 dark:fill-stone-800/85"
               />
               <text
                 x={WALL_FACE_X + 64}
@@ -482,7 +482,7 @@ export function DamSceneSvg({
                 fontSize="12"
                 fontFamily="JetBrains Mono, monospace"
                 fontWeight="700"
-                className="fill-slate-950 dark:fill-slate-100"
+                className="fill-stone-800 dark:fill-stone-100"
               >
                 {crack.id} · {crack.trueWidthMm.toFixed(1)} mm
               </text>
@@ -512,7 +512,7 @@ export function DamSceneSvg({
             <path
               d={tetherPath}
               fill="none"
-              stroke="#22D3EE"
+              stroke="#F97316"
               strokeWidth="8"
               strokeOpacity="0.45"
               strokeLinecap="round"
@@ -549,7 +549,7 @@ export function DamSceneSvg({
               height="52"
               rx="8"
               fill="none"
-              stroke="#22D3EE"
+              stroke="#F97316"
               strokeWidth="2.2"
               strokeDasharray="5 3"
             />
@@ -560,12 +560,12 @@ export function DamSceneSvg({
             width="42"
             height="28"
             rx="3"
-            className="fill-slate-900 dark:fill-slate-950 stroke-slate-500 dark:stroke-cyan-500/70"
+            className="fill-stone-800 dark:fill-stone-800 stroke-stone-500 dark:stroke-stone-500/70"
             strokeWidth="1.5"
           />
-          <rect x="4" y="4" width="34" height="19" rx="1.5" className="fill-cyan-500/20" />
-          <path d="M 8 15 L 15 11 L 22 16 L 31 8" fill="none" stroke="#22D3EE" strokeWidth="1.5" />
-          <path d="M -5 29 L 47 29 L 51 35 L -9 35 Z" className="fill-slate-500 dark:fill-slate-600" />
+          <rect x="4" y="4" width="34" height="19" rx="1.5" className="fill-stone-500/20" />
+          <path d="M 8 15 L 15 11 L 22 16 L 31 8" fill="none" stroke="#F97316" strokeWidth="1.5" />
+          <path d="M -5 29 L 47 29 L 51 35 L -9 35 Z" className="fill-stone-500 dark:fill-stone-600" />
           <rect
             x="56"
             y="8"
@@ -581,7 +581,7 @@ export function DamSceneSvg({
             width="12"
             height="11"
             rx="1"
-            className="fill-slate-800 stroke-slate-400"
+            className="fill-stone-800 stroke-stone-400"
             strokeWidth="0.8"
           />
           <circle cx="80" cy="13" r="2" className="fill-amber-400" />
@@ -591,7 +591,7 @@ export function DamSceneSvg({
             textAnchor="start"
             fontSize="12"
             fontWeight="600"
-            className="fill-slate-900 dark:fill-slate-100"
+            className="fill-stone-800 dark:fill-stone-100"
           >
             Laptop + ESP32
           </text>
@@ -602,19 +602,19 @@ export function DamSceneSvg({
           <polygon
             points={`${noseX},${rovY} ${WALL_FACE_X},${rovY - coneHalfHeight} ${WALL_FACE_X},${rovY + coneHalfHeight}`}
             fill="url(#viewConeGrad)"
-            stroke={isHighlighted('camera') ? '#22D3EE' : 'rgba(34, 211, 238, 0.38)'}
+            stroke={isHighlighted('camera') ? '#F97316' : 'rgba(34, 211, 238, 0.38)'}
             strokeWidth={isHighlighted('camera') ? '2.2' : '1'}
             strokeDasharray={isHighlighted('camera') ? '6 3' : undefined}
           />
           {/* Camera acrylic dome lens */}
           <path
             d={`M ${rovX + 26} ${rovY - 9} A 10 10 0 0 1 ${rovX + 26} ${rovY + 9} Z`}
-            fill="#0EA5E9"
+            fill="#F97316"
             fillOpacity="0.9"
             stroke="#E0F2FE"
             strokeWidth="1.5"
           />
-          <circle cx={rovX + 29} cy={rovY} r="3" fill="#0F172A" />
+          <circle cx={rovX + 29} cy={rovY} r="3" fill="#3E2723" />
           {/* Highlight ring around camera dome */}
           {isHighlighted('camera') && (
             <circle
@@ -622,7 +622,7 @@ export function DamSceneSvg({
               cy={rovY}
               r="18"
               fill="none"
-              stroke="#22D3EE"
+              stroke="#F97316"
               strokeWidth="2.2"
               strokeDasharray="4 3"
             />
@@ -675,7 +675,7 @@ export function DamSceneSvg({
               height="15"
               rx="4"
               fill="none"
-              stroke="#22D3EE"
+              stroke="#F97316"
               strokeWidth="2"
             />
           )}
@@ -685,7 +685,7 @@ export function DamSceneSvg({
             width="18"
             height="7"
             rx="2"
-            className="fill-slate-800 stroke-slate-600"
+            className="fill-stone-800 stroke-stone-600"
             strokeWidth="1"
           />
           <circle cx={rovX + 24} cy={rovY - 16.5} r="2.2" fill="#4ADE80" />
@@ -700,7 +700,7 @@ export function DamSceneSvg({
               cy={rovY}
               r="24"
               fill="none"
-              stroke="#22D3EE"
+              stroke="#F97316"
               strokeWidth="2"
               strokeDasharray="4 3"
             />
@@ -731,7 +731,7 @@ export function DamSceneSvg({
           {/* Lower Skid Frame */}
           <path
             d="M -28 16 L 26 16 M -20 11 L -20 16 M 18 11 L 18 16"
-            className="stroke-slate-700 dark:stroke-slate-300"
+            className="stroke-stone-700 dark:stroke-stone-300"
             strokeWidth="3"
             strokeLinecap="round"
           />
@@ -749,7 +749,7 @@ export function DamSceneSvg({
           />
 
           {/* Hull Label */}
-          <text x="-3" y="2" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F172A">
+          <text x="-3" y="2" textAnchor="middle" fontSize="10" fontWeight="700" fill="#3E2723">
             SEA LION
           </text>
 
@@ -776,7 +776,7 @@ export function DamSceneSvg({
               width="10"
               height="16"
               rx="2"
-              className="fill-slate-800 stroke-slate-400"
+              className="fill-stone-800 stroke-stone-400"
               strokeWidth="1.2"
             />
             {/* T2: Fore Vertical Heave Thruster */}
@@ -786,7 +786,7 @@ export function DamSceneSvg({
               width="12"
               height="5"
               rx="1.5"
-              className="fill-slate-900 stroke-slate-300"
+              className="fill-stone-800 stroke-stone-300"
               strokeWidth="1"
             />
             {/* T3: Aft Vertical Heave Thruster */}
@@ -796,7 +796,7 @@ export function DamSceneSvg({
               width="12"
               height="5"
               rx="1.5"
-              className="fill-slate-900 stroke-slate-300"
+              className="fill-stone-800 stroke-stone-300"
               strokeWidth="1"
             />
             {isHighlighted('thrusters') && (
@@ -807,7 +807,7 @@ export function DamSceneSvg({
                 height="24"
                 rx="6"
                 fill="none"
-                stroke="#22D3EE"
+                stroke="#F97316"
                 strokeWidth="2.2"
                 strokeDasharray="4 3"
               />
@@ -824,7 +824,7 @@ export function DamSceneSvg({
               width="12"
               height="7"
               rx="2"
-              className="fill-sky-700 dark:fill-cyan-500 stroke-slate-900"
+              className="fill-stone-600 dark:fill-stone-500 stroke-stone-800"
               strokeWidth="1"
             />
             {isHighlighted('pressure') && (
@@ -833,7 +833,7 @@ export function DamSceneSvg({
                 cy="-17.5"
                 r="14"
                 fill="none"
-                stroke="#22D3EE"
+                stroke="#F97316"
                 strokeWidth="2.2"
                 strokeDasharray="4 3"
               />
@@ -847,8 +847,8 @@ export function DamSceneSvg({
               cx="8"
               cy="19"
               r="4.5"
-              fill={acousticScore >= 55 ? '#F43F5E' : '#38BDF8'}
-              stroke="#0F172A"
+              fill={acousticScore >= 55 ? '#F43F5E' : '#F97316'}
+              stroke="#3E2723"
               strokeWidth="1.2"
             />
             {isHighlighted('piezo') && (
@@ -857,7 +857,7 @@ export function DamSceneSvg({
                 cy="19"
                 r="14"
                 fill="none"
-                stroke="#22D3EE"
+                stroke="#F97316"
                 strokeWidth="2.2"
                 strokeDasharray="4 3"
               />
@@ -874,7 +874,7 @@ export function DamSceneSvg({
             width="214"
             height="26"
             rx="5"
-            className="fill-white/90 dark:fill-slate-950/90 stroke-slate-300 dark:stroke-slate-700"
+            className="fill-white/90 dark:fill-stone-800/90 stroke-stone-300 dark:stroke-stone-700"
             strokeWidth="1"
           />
           <text
@@ -883,7 +883,7 @@ export function DamSceneSvg({
             fontSize="12"
             fontFamily="JetBrains Mono, monospace"
             fontWeight="700"
-            className="fill-slate-900 dark:fill-cyan-300"
+            className="fill-stone-800 dark:fill-stone-300"
           >
             SIMULATED DEPTH: {rov.depthM.toFixed(2)} m
           </text>
@@ -901,7 +901,7 @@ export function DamSceneSvg({
               width="256"
               height="48"
               rx="6"
-              className="fill-slate-950/95 stroke-cyan-400"
+              className="fill-stone-800/95 stroke-stone-400"
               strokeWidth="1.4"
             />
             <text
@@ -918,7 +918,7 @@ export function DamSceneSvg({
               y="36"
               fontSize="10.5"
               fontFamily="JetBrains Mono, monospace"
-              fill="#67E8F9"
+              fill="#F97316"
             >
               {hoveredDetails.status} · Tap/Enter to pin (SIMULATED)
             </text>

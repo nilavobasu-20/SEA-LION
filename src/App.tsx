@@ -60,7 +60,7 @@ function getInitialTab(): TabId {
 }
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [activeTab, setActiveTab] = useState<TabId>(getInitialTab);
   const [thresholds, setThresholds] = useState<SeverityThresholds>(DEFAULT_THRESHOLDS);
   const [chunkRetryKey, setChunkRetryKey] = useState(0);
@@ -119,21 +119,21 @@ export default function App() {
   const endpointDisplay = IS_LOCAL_MOCK ? '/api/health (Local Dev Mock)' : `${API_BASE}/health`;
 
   return (
-    <div className="min-h-screen bg-white text-slate-950 dark:bg-[#070B12] dark:text-slate-50 transition-colors duration-150">
+    <div className="min-h-screen bg-cream text-stone-800 dark:bg-[#3E2723] dark:text-stone-50 transition-colors duration-150 pb-8">
       {/* Three-Zone Top Navigation Bar */}
-      <header className="border-b border-slate-300 dark:border-slate-800 bg-white/95 dark:bg-[#070B12]/95 print:hidden">
+      <header className="border-b border-stone-300 dark:border-stone-800 bg-white/95 dark:bg-[#3E2723]/95 print:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 py-2 sm:py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setActiveTab('showcase')}
-            className="text-xl font-bold tracking-tight text-slate-950 dark:text-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-xl font-bold tracking-tight text-stone-800 dark:text-stone-50 whitespace-nowrap shrink-0 cursor-pointer"
           >
             Sea Lion
           </button>
 
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-stone-700 dark:text-stone-300"
           >
             {NAV_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -145,8 +145,8 @@ export default function App() {
                   aria-current={isActive ? 'page' : undefined}
                   className={`min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 cursor-pointer transition-colors underline-offset-8 ${
                     isActive
-                      ? 'text-sky-700 dark:text-cyan-400 font-semibold underline decoration-2'
-                      : 'hover:text-sky-700 dark:hover:text-cyan-400 hover:underline'
+                      ? 'text-stone-600 dark:text-stone-400 font-semibold underline decoration-2'
+                      : 'hover:text-stone-600 dark:hover:text-stone-800 hover:underline'
                   }`}
                 >
                   {tab.label}
@@ -162,7 +162,7 @@ export default function App() {
               setActiveTab('telemetry');
             }}
             disabled={loading}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-sky-700 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-sky-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-stone-800 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-stone-900 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-800 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-400 cursor-pointer"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
             <span>Test /health</span>
@@ -172,7 +172,7 @@ export default function App() {
         {/* Mobile Compact 6-Tab Icon + Short-Label Bar (<= 15% viewport height, 44px+ targets) */}
         <nav
           aria-label="Mobile Navigation"
-          className="grid md:hidden grid-cols-6 gap-1 border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5"
+          className="grid md:hidden grid-cols-6 gap-1 border-t border-stone-200 dark:border-stone-800 px-1.5 py-1.5"
         >
           {NAV_TABS.map(({ id, label, shortLabel, Icon }) => {
             const isActive = activeTab === id;
@@ -185,8 +185,8 @@ export default function App() {
                 aria-current={isActive ? 'page' : undefined}
                 className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 px-1 py-1 text-[11px] leading-tight rounded-md text-center whitespace-nowrap cursor-pointer border-b-2 transition-colors ${
                   isActive
-                    ? 'border-sky-900 dark:border-cyan-200 bg-sky-700 text-white dark:bg-cyan-500 dark:text-slate-950 font-bold underline underline-offset-2'
-                    : 'border-transparent text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-800'
+                     ? 'border-stone-900 dark:border-stone-200 bg-white text-stone-900 dark:bg-white dark:text-stone-900 font-bold underline underline-offset-2'
+                    : 'border-transparent text-stone-700 dark:text-stone-300 font-medium hover:bg-stone-100 dark:hover:bg-stone-800'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -197,13 +197,13 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 space-y-6">
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 pb-8 space-y-6">
         {/* Workspace Toolbar */}
         <section
           aria-label="Console environment and display controls"
-          className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-300 dark:border-slate-800 pb-4 print:hidden"
+          className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-300 dark:border-stone-800 pb-4 print:hidden"
         >
-          <div className="flex flex-wrap items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-stone-700 dark:text-stone-300">
             {IS_LOCAL_MOCK ? (
               <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 border border-amber-400 dark:border-amber-700 px-2.5 py-1 rounded">
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -215,10 +215,10 @@ export default function App() {
                 <span>AWS Live (ap-south-1)</span>
               </span>
             )}
-            <span aria-hidden="true" className="hidden sm:inline text-slate-400 dark:text-slate-600">
+            <span aria-hidden="true" className="hidden sm:inline text-stone-800 dark:text-stone-600">
               ·
             </span>
-            <span className="font-mono text-xs text-slate-700 dark:text-slate-300">
+            <span className="font-mono text-xs text-stone-700 dark:text-stone-300">
               Thresholds: Minor &le; {thresholds.minorMaxMm.toFixed(2)} mm · Moderate &le;{' '}
               {thresholds.moderateMaxMm.toFixed(2)} mm · Critical &gt;{' '}
               {thresholds.moderateMaxMm.toFixed(2)} mm
@@ -229,7 +229,7 @@ export default function App() {
             type="button"
             onClick={() => setDarkMode((prev) => !prev)}
             aria-pressed={darkMode}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-[#0F1623] px-4 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-slate-100 shadow-sm px-4 py-2 text-sm font-medium text-stone-900 hover:bg-slate-200 dark:bg-stone-800 dark:border-slate-700 dark:text-stone-100 dark:hover:bg-stone-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-400"
           >
             {darkMode ? (
               <>
@@ -238,7 +238,7 @@ export default function App() {
               </>
             ) : (
               <>
-                <Moon className="h-4 w-4 text-sky-700" aria-hidden="true" />
+                <Moon className="h-4 w-4 text-stone-900" aria-hidden="true" />
                 <span>Deep Ocean Dark</span>
               </>
             )}
@@ -263,12 +263,12 @@ export default function App() {
               fallback={
                 <div
                   role="status"
-                  className="rounded-xl border border-slate-300 dark:border-slate-800 bg-slate-100 dark:bg-[#0F1623] p-8 text-center space-y-2"
+                  className="rounded-xl border border-slate-800 dark:border-stone-800 bg-slate-900 shadow-sm dark:bg-[#3E2723] p-8 text-center space-y-2"
                 >
-                  <p className="text-base font-semibold text-slate-950 dark:text-slate-50">
+                  <p className="text-base font-semibold text-stone-800 dark:text-stone-50">
                     Loading Interactive 3D ROV Model...
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-stone-600 dark:text-stone-400">
                     Initializing procedural Three.js hardware geometry.
                   </p>
                 </div>

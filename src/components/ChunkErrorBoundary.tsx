@@ -54,10 +54,10 @@ export class ChunkErrorBoundary extends Component<
               aria-hidden="true"
             />
             <div className="space-y-1">
-              <h2 className="text-lg font-bold text-slate-950 dark:text-slate-50">
+              <h2 className="text-lg font-bold text-slate-50">
                 3D Model Viewer Failed to Load
               </h2>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-sm text-slate-300">
                 The lazy-loaded 3D chunk could not be fetched (this can happen if the app was redeployed while your browser held a stale cache). Reload the page to fetch the latest bundle.
               </p>
               {this.state.message && (
@@ -72,7 +72,7 @@ export class ChunkErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-sky-700 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400 cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-stone-800 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-stone-900 dark:bg-white dark:text-stone-900 dark:hover:bg-stone-800 cursor-pointer whitespace-nowrap"
             >
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               <span>Reload Page</span>
@@ -80,7 +80,7 @@ export class ChunkErrorBoundary extends Component<
             <button
               type="button"
               onClick={this.handleRetry}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] px-4 py-2 text-sm font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#4A3733] px-4 py-2 text-sm font-medium text-stone-800 dark:text-stone-100 hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer whitespace-nowrap"
             >
               <span>Retry Chunk Load</span>
             </button>
